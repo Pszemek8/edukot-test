@@ -1,0 +1,9 @@
+{
+  "name": "edukot-nauczyciel",
+  "version": "3.0.5",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@simplewebauthn/server": "^13.3.3"
+  }
+}
