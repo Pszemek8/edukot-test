@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#2b4c9b">
+<meta name="theme-color" content="#007aff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -227,6 +227,254 @@ nav#nav button.active{background:transparent;color:#0878d1;font-weight:bold}
 .maintenance-screen{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(23,24,39,.94);color:#fff;text-align:center}
 .maintenance-box{width:min(560px,100%);padding:30px 24px;border:1px solid #ffffff44;border-radius:22px;background:#ffffff14;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .maintenance-box .icon{font-size:54px}.maintenance-box h2{color:#fff;font-size:34px}.maintenance-box p{font-size:20px;line-height:1.45}
+
+
+/* =========================================================
+   EduKot iOS 7 Test UI — warstwa wyglądu, bez zmian logiki
+   ========================================================= */
+:root{
+  --ios-blue:#007aff;
+  --ios-bg:#f2f2f7;
+  --ios-card:#fff;
+  --ios-text:#1c1c1e;
+  --ios-muted:#8e8e93;
+  --ios-line:#d1d1d6;
+  --ios-green:#34c759;
+  --ios-orange:#ff9500;
+  --ios-red:#ff3b30;
+}
+html{background:var(--ios-bg);-webkit-text-size-adjust:100%}
+body{
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:calc(88px + env(safe-area-inset-bottom));
+  background:var(--ios-bg);
+  color:var(--ios-text);
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:16px;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font-family:inherit}
+header.top{
+  position:sticky;top:0;
+  min-height:54px;
+  padding:7px 14px;
+  padding-top:calc(7px + env(safe-area-inset-top));
+  gap:10px;
+  background:var(--ios-blue);
+  color:#fff;
+  box-shadow:0 1px 0 rgba(0,0,0,.12);
+}
+header.top .logo{font-size:29px}
+header.top h1{
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  font-size:20px;font-weight:600;letter-spacing:-.3px;line-height:1.2;
+}
+header.top small{font-size:11px;opacity:.88}
+header.top .btn{
+  min-height:34px;padding:5px 10px;
+  color:#fff;background:transparent;border:1px solid rgba(255,255,255,.75);
+  border-radius:6px;font-size:13px;
+}
+header.top .btn:active{background:rgba(255,255,255,.2)}
+#syncStatus{font-size:11px!important}
+main{
+  padding:18px 16px 30px;
+  background:var(--ios-bg);
+  background-image:none;
+}
+main::before{display:none}
+h2{
+  margin:16px 0 9px;
+  color:var(--ios-text);
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  font-size:22px;font-weight:700;letter-spacing:-.45px;
+}
+h2:first-child{margin-top:3px}
+p{line-height:1.45}
+.note{color:var(--ios-muted);font-size:13px;opacity:1}
+.toolbar{gap:8px;margin:10px 0 14px}
+.btn{
+  min-height:36px;padding:7px 13px;
+  color:var(--ios-blue);background:var(--ios-card);
+  border:1px solid var(--ios-blue);border-radius:7px;
+  font-size:15px;font-weight:500;
+  transition:background .12s ease,transform .12s ease;
+}
+.btn:active{background:#e5f1ff;transform:scale(.98)}
+.btn.primary{background:var(--ios-blue);color:#fff;border-color:var(--ios-blue)}
+.btn.primary:active{background:#0063ce}
+.btn.danger{color:var(--ios-red);border-color:var(--ios-red);background:transparent}
+.btn.small{min-height:30px;padding:4px 9px;font-size:13px}
+.empty{
+  padding:22px 16px;background:var(--ios-card);
+  border:0;border-radius:10px;text-align:center;
+  box-shadow:0 1px 2px rgba(0,0,0,.06);
+}
+.row,.entry{
+  margin:0 0 10px;padding:12px 13px;
+  background:var(--ios-card);color:var(--ios-text);
+  border:0;border-radius:10px;
+  box-shadow:0 1px 2px rgba(0,0,0,.06);
+}
+.row .name{font-size:17px;font-weight:600}
+.entry{line-height:1.45}
+.entry .meta{color:var(--ios-muted);font-size:12px}
+.avg{background:#e5e5ea;color:#3a3a3c;border-radius:5px}
+.chip{border-radius:6px;min-width:34px;height:32px;font-size:16px}
+.att{
+  border:1px solid var(--ios-line);border-radius:7px;
+  background:#fff;color:var(--ios-text);font-size:14px;
+}
+.att.o{background:#e4f8e9;border-color:var(--ios-green)}
+.att.nb{background:#ffebe9;border-color:var(--ios-red)}
+.att.sp{background:#fff4df;border-color:var(--ios-orange)}
+.att.u{background:#e7f1ff;border-color:var(--ios-blue)}
+input[type=text],input[type=password],input[type=date],input[type=number],select,textarea{
+  min-height:40px;padding:9px 11px;width:100%;
+  color:var(--ios-text);background:#fff;
+  border:1px solid #c7c7cc;border-radius:7px;
+  font-size:16px;outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--ios-blue);box-shadow:0 0 0 2px #007aff22}
+label{margin:11px 0 4px;color:#3a3a3c;font-size:13px;font-weight:600}
+.tag{border-radius:5px;padding:2px 7px;font-size:12px}
+.tag.p{background:#e4f8e9;color:#16833a}
+.tag.u{background:#fff1d9;color:#9a5b00}
+.grid2{gap:10px}
+dialog{
+  width:min(440px,calc(100vw - 28px));
+  padding:20px 17px;
+  color:var(--ios-text);background:#f9f9f9;
+  border:0;border-radius:12px;
+  box-shadow:0 12px 40px rgba(0,0,0,.25);
+}
+dialog::backdrop{background:rgba(0,0,0,.38)}
+dialog h3{
+  color:var(--ios-text);
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  font-size:20px;font-weight:700;
+}
+.dlgbtns{gap:8px}
+.emojis span{border-radius:7px}
+.emojis input:checked+span{background:#e5f1ff;border-color:var(--ios-blue)}
+nav#nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;
+  display:flex;justify-content:space-around;align-items:stretch;
+  gap:0;padding:5px 3px;
+  padding-bottom:calc(5px + env(safe-area-inset-bottom));
+  min-height:58px;
+  background:rgba(249,249,249,.97);
+  border:0;border-top:1px solid #bfc0c4;
+  border-radius:0;box-shadow:none;
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+}
+nav#nav button{
+  flex:1;min-width:0;min-height:48px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;padding:4px 1px;
+  border:0;border-radius:0;background:transparent;
+  color:#8e8e93;font-family:inherit;font-weight:400;
+}
+nav#nav button span:first-child{font-size:21px;line-height:1.15}
+nav#nav button span:last-child{font-size:10px;line-height:1.1}
+nav#nav button.active{background:transparent;color:var(--ios-blue);font-weight:600}
+nav#nav button:active{transform:scale(.94);opacity:.75}
+.mobile-more{
+  background:rgba(249,249,249,.98)!important;
+  border:1px solid #d1d1d6!important;border-radius:8px!important;
+  box-shadow:0 5px 22px rgba(0,0,0,.18)!important;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.mobile-more button{
+  color:var(--ios-blue)!important;
+  border-radius:5px!important;
+  font-size:15px!important;
+}
+#lock{
+  padding:20px;background:var(--ios-bg);
+}
+.lockbox{
+  width:min(350px,100%);padding:28px 22px;
+  background:transparent;border:0;border-radius:0;
+}
+.lockbox .cat{font-size:48px}
+.lockbox h1{
+  color:var(--ios-text);
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  font-size:25px;font-weight:600;
+}
+.lockbox p{color:var(--ios-muted);font-size:14px}
+.dots{gap:13px;margin:18px 0 22px}
+.dots i{width:12px;height:12px;border:1.5px solid var(--ios-blue)}
+.dots i.on{background:var(--ios-blue)}
+.pad{gap:11px;max-width:270px;margin:auto}
+.pad button{
+  width:68px;height:58px;justify-self:center;padding:0;
+  color:var(--ios-text);background:#fff;
+  border:1px solid #d1d1d6;border-radius:9px;
+  font-size:24px;font-weight:400;
+  box-shadow:0 1px 1px rgba(0,0,0,.04);
+}
+.pad button:active{background:#e5e5ea}
+.linkbtn{color:var(--ios-blue);font-size:14px;text-decoration:none}
+.maintenance-box{
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:12px;background:rgba(255,255,255,.12);
+  backdrop-filter:blur(16px);
+}
+@media(max-width:700px){
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  header.top{padding:7px 11px;padding-top:calc(7px + env(safe-area-inset-top));gap:7px}
+  header.top .logo{font-size:25px}
+  header.top h1{font-size:18px}
+  header.top small{font-size:10px}
+  main{padding:15px 12px 24px}
+  nav#nav{padding:4px 2px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+  nav#nav button{min-height:46px}
+  nav#nav button span:first-child{font-size:20px}
+  nav#nav button span:last-child{font-size:9px}
+  .row{gap:8px;padding:11px}
+  .row .name{min-width:100%}
+  .btn{min-height:38px}
+}
+:root.dark{
+  --ios-bg:#000;
+  --ios-card:#1c1c1e;
+  --ios-text:#f5f5f7;
+  --ios-muted:#98989f;
+  --ios-line:#38383a;
+  --ios-blue:#0a84ff;
+  --ios-green:#30d158;
+  --ios-orange:#ff9f0a;
+  --ios-red:#ff453a;
+}
+:root.dark body,:root.dark main,:root.dark #lock{background:var(--ios-bg);color:var(--ios-text)}
+:root.dark header.top{background:#0a84ff}
+:root.dark .row,:root.dark .entry,:root.dark .empty{background:var(--ios-card);color:var(--ios-text);box-shadow:none}
+:root.dark .btn{background:var(--ios-card);color:var(--ios-blue);border-color:var(--ios-blue)}
+:root.dark .btn.primary{background:var(--ios-blue);color:#fff}
+:root.dark .btn.danger{background:transparent;color:var(--ios-red);border-color:var(--ios-red)}
+:root.dark input,:root.dark select,:root.dark textarea{background:#2c2c2e;color:var(--ios-text);border-color:#545458}
+:root.dark label{color:#d1d1d6}
+:root.dark dialog{background:#1c1c1e;color:var(--ios-text)}
+:root.dark dialog h3{color:var(--ios-text)}
+:root.dark nav#nav{background:rgba(28,28,30,.97);border-top-color:#38383a}
+:root.dark nav#nav button{color:#98989f}
+:root.dark nav#nav button.active{color:var(--ios-blue)}
+:root.dark .mobile-more{background:rgba(38,38,40,.98)!important;border-color:#545458!important}
+:root.dark .mobile-more button{color:var(--ios-blue)!important}
+:root.dark .avg{background:#3a3a3c;color:#f5f5f7}
+:root.dark .att{background:#2c2c2e;color:var(--ios-text);border-color:#545458}
+:root.dark .att.o{background:#173b25;border-color:var(--ios-green)}
+:root.dark .att.nb{background:#48201f;border-color:var(--ios-red)}
+:root.dark .att.sp{background:#493313;border-color:var(--ios-orange)}
+:root.dark .att.u{background:#142f4d;border-color:var(--ios-blue)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
 </style>
 <script>
   // Przywróć wybrany motyw przed wyświetleniem strony.
