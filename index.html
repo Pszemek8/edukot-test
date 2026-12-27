@@ -675,7 +675,7 @@ async function removePasskey(){
 $('#passkeyLogin').addEventListener('click',loginWithPasskey);
 function lockNow(){if(localStorage.getItem('edukot-pin-disabled')==='1'&&localStorage.getItem('edukot-passkey-enabled')!=='1'){unlock();return}$('#app').classList.add('hidden');$('#lock').classList.remove('hidden');pinMode()}
 $('#lockBtn').onclick=lockNow;
-$('#forgot').onclick=()=>{
+$('#forgot').onclick=async()=>{
   if(await uiConfirm('Reset PIN-u usunie WSZYSTKIE dane z tego urządzenia (oceny, obecności, uwagi) i odłączy synchronizację. Na pewno?')){
     localStorage.removeItem(KEY);localStorage.removeItem(SYNC_KEY);localStorage.removeItem(LOCAL_PIN_KEY);localPinHash=DEFAULT_LOCAL_PIN_HASH;db=fresh();setStatus('💾 tylko w tej przeglądarce');const savedTheme=localStorage.getItem('kotyTheme')||'light';
 document.documentElement.classList.toggle('dark',savedTheme==='dark');
