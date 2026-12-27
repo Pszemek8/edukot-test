@@ -475,18 +475,6 @@ nav#nav button:active{transform:scale(.94);opacity:.75}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 
-/* Własne okna EduKota — bez okien przeglądarki */
-#ek-system{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.42)}
-#ek-system.open{display:flex}
-#ek-system .ek-box{width:min(420px,100%);padding:22px;background:var(--ios-card,#fff);color:var(--ios-text,#1c1c1e);border-radius:16px;box-shadow:0 16px 55px #0004}
-#ek-system h3{margin:0 0 10px;font-size:20px}
-#ek-system .ek-message{white-space:pre-wrap;line-height:1.45}
-#ek-system input{margin-top:14px}
-#ek-system .ek-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
-#ek-system .ek-actions button{min-height:38px;padding:7px 15px;border:1px solid var(--ios-blue,#007aff);border-radius:8px;background:transparent;color:var(--ios-blue,#007aff);font:inherit}
-#ek-system .ek-actions .primary{background:var(--ios-blue,#007aff);color:white}
-:root.dark #ek-system .ek-box{background:#252f45;color:#edf0fa}
-:root.dark #ek-system input{background:#202a3d;color:#edf0fa;border-color:#6076a8}
 </style>
 <script>
   // Przywróć wybrany motyw przed wyświetleniem strony.
@@ -532,7 +520,6 @@ nav#nav button:active{transform:scale(.94);opacity:.75}
 </div>
 
 <dialog id="dlg"><form id="mf"><div id="dlgBody"></div></form></dialog>
-<div id="ek-system" aria-hidden="true"><section class="ek-box" role="dialog" aria-modal="true" aria-labelledby="ek-title"><h3 id="ek-title">EduKot</h3><div class="ek-message" id="ek-message"></div><input id="ek-input" class="hidden" type="text" autocomplete="off"><div class="ek-actions" id="ek-actions"></div></section></div>
 
 <script>
 /* ============ Dane ============ */
@@ -550,31 +537,11 @@ const DEFAULT_PIN_HASH='5168ac4f6812c10d2074fd6e0d6048d8e1f1a123bb2f1fa5f691a04a
 let db=load();
 function fresh(){return{pinHash:DEFAULT_PIN_HASH,updatedAt:0,school:'EduKot 2.0',klass:'Grupa Mruczków',kids:[],attendance:{},lessons:[],tests:[],timetable:[]}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));const r=d?Object.assign(fresh(),d):fresh();if(!r.pinHash)r.pinHash=DEFAULT_PIN_HASH;r.tests=r.tests||[];r.timetable=r.timetable||[];if(d&&!r.updatedAt)r.updatedAt=Date.now();return r}catch{return fresh()}}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){uiAlert('Nie udało się zapisać danych w przeglądarce.')}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('Nie udało się zapisać danych w przeglądarce.')}}
 function save(){db.updatedAt=Date.now();persist();schedulePush()}
 
 /* ============ Helpery ============ */
 const $=s=>document.querySelector(s);
-function ekDialog(kind,message,options={}){
-  return new Promise(resolve=>{
-    const root=$('#ek-system'),input=$('#ek-input'),actions=$('#ek-actions');
-    $('#ek-title').textContent=options.title||'EduKot';
-    $('#ek-message').textContent=String(message??'');
-    input.classList.toggle('hidden',kind!=='prompt');
-    input.type=options.inputType||'text';input.value=options.defaultValue||'';input.placeholder=options.placeholder||'';
-    actions.innerHTML='';
-    const finish=value=>{root.classList.remove('open');root.setAttribute('aria-hidden','true');input.value='';resolve(value)};
-    if(kind!=='alert'){const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Anuluj';cancel.onclick=()=>finish(kind==='confirm'?false:null);actions.append(cancel)}
-    const ok=document.createElement('button');ok.type='button';ok.className='primary';ok.textContent=kind==='alert'?'OK':kind==='confirm'?'Potwierdź':'Zapisz';ok.onclick=()=>finish(kind==='confirm'?true:kind==='prompt'?input.value:null);actions.append(ok);
-    root.classList.add('open');root.setAttribute('aria-hidden','false');
-    if(kind==='prompt'){input.focus();input.select()}else ok.focus();
-    const key=e=>{if(e.key==='Escape'){e.preventDefault();finish(kind==='confirm'?false:null)}if(e.key==='Enter'&&kind==='prompt'){e.preventDefault();finish(input.value)}};
-    root.addEventListener('keydown',key,{once:true});
-  });
-}
-const uiAlert=message=>ekDialog('alert',message);
-const uiConfirm=message=>ekDialog('confirm',message);
-const uiPrompt=(message,options={})=>ekDialog('prompt',message,options);
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -651,10 +618,10 @@ async function addPasskey(){
     const setup=await passkeyRequest('register-options');
     const response=await startRegistration({optionsJSON:setup.options});
     await passkeyRequest('register-verify',{flowId:setup.flowId,response});
-    uiAlert('Passkey dodany! Teraz możesz logować się biometrią lub blokadą ekranu urządzenia. 🔑');
+    alert('Passkey dodany! Teraz możesz logować się biometrią lub blokadą ekranu urządzenia. 🔑');
     await refreshPasskeyButton();
     render();
-  }catch(error){uiAlert('Nie udało się dodać Passkey: '+(error.message||'spróbuj ponownie'))}
+  }catch(error){alert('Nie udało się dodać Passkey: '+(error.message||'spróbuj ponownie'))}
 }
 async function loginWithPasskey(){
   try{
@@ -663,20 +630,20 @@ async function loginWithPasskey(){
     const response=await startAuthentication({optionsJSON:setup.options});
     await passkeyRequest('login-verify',{flowId:setup.flowId,response});
     unlock();
-  }catch(error){uiAlert('Logowanie Passkey nie powiodło się: '+(error.message||'spróbuj ponownie'))}
+  }catch(error){alert('Logowanie Passkey nie powiodło się: '+(error.message||'spróbuj ponownie'))}
 }
 async function removePasskey(){
-  if(!await uiConfirm('Usunąć wszystkie zapisane Passkey dla nauczyciela?'))return;
-  const pin=await uiPrompt('Wpisz PIN nauczyciela, aby potwierdzić usunięcie:',{inputType:'password'});
+  if(!confirm('Usunąć wszystkie zapisane Passkey dla nauczyciela?'))return;
+  const pin=prompt('Wpisz PIN nauczyciela, aby potwierdzić usunięcie:');
   if(!pin)return;
-  try{await passkeyRequest('remove',{},pin);await refreshPasskeyButton();uiAlert('Passkey usunięty.');render()}
-  catch(error){uiAlert('Nie udało się usunąć Passkey: '+error.message)}
+  try{await passkeyRequest('remove',{},pin);await refreshPasskeyButton();alert('Passkey usunięty.');render()}
+  catch(error){alert('Nie udało się usunąć Passkey: '+error.message)}
 }
 $('#passkeyLogin').addEventListener('click',loginWithPasskey);
 function lockNow(){if(localStorage.getItem('edukot-pin-disabled')==='1'&&localStorage.getItem('edukot-passkey-enabled')!=='1'){unlock();return}$('#app').classList.add('hidden');$('#lock').classList.remove('hidden');pinMode()}
 $('#lockBtn').onclick=lockNow;
-$('#forgot').onclick=async()=>{
-  if(await uiConfirm('Reset PIN-u usunie WSZYSTKIE dane z tego urządzenia (oceny, obecności, uwagi) i odłączy synchronizację. Na pewno?')){
+$('#forgot').onclick=()=>{
+  if(confirm('Reset PIN-u usunie WSZYSTKIE dane z tego urządzenia (oceny, obecności, uwagi) i odłączy synchronizację. Na pewno?')){
     localStorage.removeItem(KEY);localStorage.removeItem(SYNC_KEY);localStorage.removeItem(LOCAL_PIN_KEY);localPinHash=DEFAULT_LOCAL_PIN_HASH;db=fresh();setStatus('💾 tylko w tej przeglądarce');const savedTheme=localStorage.getItem('kotyTheme')||'light';
 document.documentElement.classList.toggle('dark',savedTheme==='dark');
 
@@ -732,7 +699,7 @@ function render(){
   if(tab==='ustawienia'){updateSyncCodeId();
     const input=$('#syncCode'),show=$('#toggleSyncCode'),copy=$('#copySyncCode');
     if(show)show.onclick=()=>{input.type=input.type==='password'?'text':'password';show.textContent=input.type==='password'?'👁️ Pokaż kod':'🙈 Ukryj kod'};
-    if(copy)copy.onclick=async()=>{const value=input.value.trim();if(!value){uiAlert('Brak kodu synchronizacji do skopiowania.');return}try{await navigator.clipboard.writeText(value);copy.textContent='✅ Skopiowano!';setTimeout(()=>copy.textContent='📋 Kopiuj kod',1600)}catch{input.type='text';input.focus();input.select();uiAlert('Nie udało się skopiować automatycznie. Kod został zaznaczony — skopiuj go ręcznie.')}};
+    if(copy)copy.onclick=async()=>{const value=input.value.trim();if(!value){alert('Brak kodu synchronizacji do skopiowania.');return}try{await navigator.clipboard.writeText(value);copy.textContent='✅ Skopiowano!';setTimeout(()=>copy.textContent='📋 Kopiuj kod',1600)}catch{input.type='text';input.focus();input.select();alert('Nie udało się skopiować automatycznie. Kod został zaznaczony — skopiuj go ręcznie.')}};
   }
   const active=$('#nav').querySelector('button.active');
   if(active){active.classList.remove('ios-replay');void active.offsetWidth;active.classList.add('ios-replay')}
@@ -839,8 +806,8 @@ document.addEventListener('click',async e=>{
     try{
       await teacherAccess(a,{requestId:e.target.dataset.request});
       e.target.closest('.entry').remove();
-      uiAlert(a==='teacher-approve'?'Dostęp przyznany! Rodzic zobaczy dane dziecka.':'Prośba odrzucona.');
-    }catch(x){uiAlert(x.message)}
+      alert(a==='teacher-approve'?'Dostęp przyznany! Rodzic zobaczy dane dziecka.':'Prośba odrzucona.');
+    }catch(x){alert(x.message)}
   }
   const tog=e.target.dataset?.toggleInvite;
   if(tog){
@@ -848,7 +815,7 @@ document.addEventListener('click',async e=>{
       const active=e.target.dataset.active==='1';
       await teacherAccess('teacher-toggle-invite',{code:tog,active});
       const listBtn=$('#loadInvites');if(listBtn)listBtn.click();
-    }catch(x){uiAlert(x.message)}
+    }catch(x){alert(x.message)}
   }
 });
 function vUstawienia(){
@@ -901,12 +868,12 @@ function kidModal(kid){
 }
 
 /* ============ Akcje ============ */
-document.addEventListener('click',async e=>{
+document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
   const act=b.dataset.act,kid=db.kids.find(k=>k.id===b.dataset.kid);
   if(act==='registerPasskey'){addPasskey();return;}
    if(act==='removePasskey'){removePasskey();return;}
-   if(act==='togglePinLock'){const disabled=localStorage.getItem('edukot-pin-disabled')==='1';if(disabled){localStorage.setItem('edukot-pin-disabled','0');uiAlert('PIN włączony.');}else if(await uiConfirm('Wyłączyć PIN? Każdy, kto otworzy aplikację na tym urządzeniu, będzie mógł zobaczyć dziennik.')){localStorage.setItem('edukot-pin-disabled','1');uiAlert('PIN wyłączony na tym urządzeniu.');}render();return;}
+   if(act==='togglePinLock'){const disabled=localStorage.getItem('edukot-pin-disabled')==='1';if(disabled){localStorage.setItem('edukot-pin-disabled','0');alert('PIN włączony.');}else if(confirm('Wyłączyć PIN? Każdy, kto otworzy aplikację na tym urządzeniu, będzie mógł zobaczyć dziennik.')){localStorage.setItem('edukot-pin-disabled','1');alert('PIN wyłączony na tym urządzeniu.');}render();return;}
   if(act==='toggleTheme'){
     const dark=!document.documentElement.classList.contains('dark');
     document.documentElement.classList.toggle('dark',dark);
@@ -917,7 +884,7 @@ document.addEventListener('click',async e=>{
   if(act==='goklasa'){tab='kotki';render()}
   else if(act==='addkid')kidModal();
   else if(act==='editkid')kidModal(kid);
-  else if(act==='delkid'){if(await uiConfirm(`Usunąć ${kid.name} razem z ocenami i uwagami?`)){db.kids=db.kids.filter(k=>k!==kid);Object.values(db.attendance).forEach(d=>delete d[kid.id]);save();render()}}
+  else if(act==='delkid'){if(confirm(`Usunąć ${kid.name} razem z ocenami i uwagami?`)){db.kids=db.kids.filter(k=>k!==kid);Object.values(db.attendance).forEach(d=>delete d[kid.id]);save();render()}}
   else if(act==='addgrade'){
     modal(`Nowa ocena: ${esc(kid.name)}`,`
       <label>Przedmiot</label><input type="text" name="subject" list="subjects" required value="${SUBJECTS[0]}"><datalist id="subjects">${SUBJECTS.map(s=>`<option value="${s}">`).join('')}</datalist>
@@ -930,12 +897,12 @@ document.addEventListener('click',async e=>{
   }
   else if(act==='plus'||act==='minus'){
     kid.points=kid.points||{plus:0,minus:0};const key=act==='plus'?'plus':'minus';kid.points[key]=(kid.points[key]||0)+1;
-    if(kid.points[key]>=3){const p=key==='plus';kid.grades.push({id:uid(),subject:'Aktywność',value:p?6:1,modifier:'',date:today(),note:p?'Automatycznie za 3 plusy':'Automatycznie za 3 minusy'});kid.points[key]=0;uiAlert(p?'🎉 3 plusy! Dodano ocenę 6.':'Dodano ocenę 1 za 3 minusy.');}
+    if(kid.points[key]>=3){const p=key==='plus';kid.grades.push({id:uid(),subject:'Aktywność',value:p?6:1,modifier:'',date:today(),note:p?'Automatycznie za 3 plusy':'Automatycznie za 3 minusy'});kid.points[key]=0;alert(p?'🎉 3 plusy! Dodano ocenę 6.':'Dodano ocenę 1 za 3 minusy.');}
     save();render();
   }
   else if(act==='grade'){
     const g=kid.grades.find(x=>x.id===b.dataset.id);
-    if(await uiConfirm(`${kid.name}\n${g.subject}: ${gradeLabel(g)}\n${fmt(g.date)}${g.note?'\n'+g.note:''}\n\nUsunąć tę ocenę?`)){kid.grades=kid.grades.filter(x=>x!==g);save();render()}
+    if(confirm(`${kid.name}\n${g.subject}: ${gradeLabel(g)}\n${fmt(g.date)}${g.note?'\n'+g.note:''}\n\nUsunąć tę ocenę?`)){kid.grades=kid.grades.filter(x=>x!==g);save();render()}
   }
   else if(act==='att'){
     const day=db.attendance[attDate]=db.attendance[attDate]||{};
@@ -944,7 +911,7 @@ document.addEventListener('click',async e=>{
     if(!Object.keys(day).length)delete db.attendance[attDate];
     save();render();
   }
-  else if(act==='dellesson'){if(await uiConfirm('Usunąć ten temat?')){db.lessons=db.lessons.filter(l=>l.id!==b.dataset.id);save();render()}}
+  else if(act==='dellesson'){if(confirm('Usunąć ten temat?')){db.lessons=db.lessons.filter(l=>l.id!==b.dataset.id);save();render()}}
   else if(act==='addremark'){
     modal('Nowy wpis',`<label>Kotek</label><select name="kid">${db.kids.map(k=>`<option value="${k.id}">${k.emoji} ${esc(k.name)}</option>`).join('')}</select>
       <label>Rodzaj</label><select name="type"><option value="p">⭐ Pochwała</option><option value="u">⚠️ Uwaga</option></select>
@@ -954,13 +921,13 @@ document.addEventListener('click',async e=>{
         k.remarks.push({id:uid(),type:fd.get('type'),text:fd.get('text').trim(),date:fd.get('date')});save();render();
       });
   }
-  else if(act==='delremark'){if(await uiConfirm('Usunąć ten wpis?')){kid.remarks=kid.remarks.filter(r=>r.id!==b.dataset.id);save();render()}}
+  else if(act==='delremark'){if(confirm('Usunąć ten wpis?')){kid.remarks=kid.remarks.filter(r=>r.id!==b.dataset.id);save();render()}}
   else if(act==='addtest'){
     modal('Nowa kartkówka / sprawdzian',`<label>Rodzaj</label><select name="kind"><option>Kartkówka</option><option>Sprawdzian</option></select><label>Tytuł / zakres</label><input name="title" required maxlength="100"><label>Data</label><input name="date" type="date" value="${today()}" required><label>Informacja (opcjonalnie)</label><textarea name="note" rows="2"></textarea>`,fd=>{db.tests.push({id:uid(),kind:fd.get('kind'),title:fd.get('title').trim(),date:fd.get('date'),note:fd.get('note').trim()});save();render()});
   }
-  else if(act==='deltest'){if(await uiConfirm('Usunąć ten termin?')){db.tests=db.tests.filter(x=>x.id!==b.dataset.id);save();render()}}
+  else if(act==='deltest'){if(confirm('Usunąć ten termin?')){db.tests=db.tests.filter(x=>x.id!==b.dataset.id);save();render()}}
   else if(act==='synclink')linkSync();
-  else if(act==='syncnow')syncNow().then(ok=>{if(!ok)uiAlert('Nie udało się zsynchronizować: '+(lastErr||'sprawdź połączenie'))});
+  else if(act==='syncnow')syncNow().then(ok=>{if(!ok)alert('Nie udało się zsynchronizować: '+(lastErr||'sprawdź połączenie'))});
   else if(act==='syncoff'){localStorage.removeItem(SYNC_KEY);setStatus('💾 tylko w tej przeglądarce');render()}
   else if(act==='export'){
     const a=document.createElement('a');
@@ -970,7 +937,7 @@ document.addEventListener('click',async e=>{
   }
   else if(act==='import'){$('#importFile').click()}
   else if(act==='changepin'){
-    if(await uiConfirm('Zmienić PIN aplikacji? Dane i kod synchronizacji zostaną zachowane.')){localStorage.removeItem(LOCAL_PIN_KEY);localPinHash='';lockNow()}
+    if(confirm('Zmienić PIN aplikacji? Dane i kod synchronizacji zostaną zachowane.')){localStorage.removeItem(LOCAL_PIN_KEY);localPinHash='';lockNow()}
   }
 });
 
@@ -980,12 +947,12 @@ document.addEventListener('change',e=>{
   else if(e.target.id==='setClass'){db.klass=e.target.value.trim()||'Grupa';save();render()}
   else if(e.target.id==='importFile'){
     const f=e.target.files[0];if(!f)return;
-    f.text().then(async t=>{
+    f.text().then(t=>{
       try{
         const d=JSON.parse(t);if(!Array.isArray(d.kids))throw 0;
-        if(!await uiConfirm('Wczytanie kopii zastąpi obecne dane. Kontynuować?'))return;
+        if(!confirm('Wczytanie kopii zastąpi obecne dane. Kontynuować?'))return;
         const pin=db.pinHash;db=Object.assign(fresh(),d,{pinHash:pin});save();render();
-      }catch{uiAlert('To nie wygląda na plik kopii dziennika.')}
+      }catch{alert('To nie wygląda na plik kopii dziennika.')}
     });
     e.target.value='';
   }
@@ -1035,8 +1002,8 @@ async function syncNow(){
 }
 async function linkSync(){
   const v=($('#syncCode').value||'').trim();
-  if(!v)return uiAlert('Wpisz kod synchronizacji.');
-  if(v.length<4)return uiAlert('Kod synchronizacji musi mieć co najmniej 4 znaki.');
+  if(!v)return alert('Wpisz kod synchronizacji.');
+  if(v.length<4)return alert('Kod synchronizacji musi mieć co najmniej 4 znaki.');
   const previous=localStorage.getItem(SYNC_KEY)||'';
   localStorage.setItem(SYNC_KEY,v);setStatus('⏳ sprawdzam kod…');
   try{
@@ -1056,7 +1023,7 @@ async function linkSync(){
       await api('PUT',db);
     }
     setStatus('☁️ połączono');
-    uiAlert('Połączono! Na pozostałych urządzeniach wpisz ten sam kod synchronizacji — bez dodatkowego PIN-u.');
+    alert('Połączono! Na pozostałych urządzeniach wpisz ten sam kod synchronizacji — bez dodatkowego PIN-u.');
     render();
     syncNow();
   }catch(e){
@@ -1064,7 +1031,7 @@ async function linkSync(){
     else if(previous)localStorage.setItem(SYNC_KEY,previous);else localStorage.removeItem(SYNC_KEY);
     lastErr=e.message||'błąd';
     setStatus('⚠️ nie połączono');
-    uiAlert('Nie udało się połączyć: '+lastErr);
+    alert('Nie udało się połączyć: '+lastErr);
   }
 }
 setInterval(()=>{if(!document.hidden)syncNow()},30000);
